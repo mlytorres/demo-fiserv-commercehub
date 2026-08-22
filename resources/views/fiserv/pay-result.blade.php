@@ -1,30 +1,32 @@
 @extends('fiserv.layout')
 
 @section('title', 'Payment ' . ($success ? 'complete' : 'failed'))
-@section('body_class', 'narrow')
-@section('nav')<!-- customer-facing page: no internal staff nav -->@endsection
-
-@push('styles')
-    body.narrow { margin-top: 80px; text-align: center; }
-    .icon { font-size: 40px; margin-bottom: 10px; }
-    .ok { color: var(--green-text); }
-    .bad { color: var(--red-text); }
-    .amount { font-size: 22px; font-weight: 700; margin: 14px 0; }
-@endpush
+@section('theme', 'customer')
 
 @section('content')
-    @if ($success)
-        <div class="icon ok">✓</div>
-        <h1 class="ok">{{ $alreadyPaid ?? false ? 'Already paid' : 'Payment received' }}</h1>
-        <div class="amount">${{ number_format((float) $invoice->amount, 2) }}</div>
-        @if (!empty($transactionId))
-            <p>Transaction: <code>{{ $transactionId }}</code></p>
-        @elseif ($invoice->transaction_id)
-            <p>Transaction: <code>{{ $invoice->transaction_id }}</code></p>
+    <div class="card">
+        @if ($success)
+            <div class="status-icon ok">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <h1 class="result-headline">{{ $alreadyPaid ?? false ? 'Already paid' : 'Payment received' }}</h1>
+            <p class="result-subcopy">A confirmation has been recorded for your Miami Life Cosmetic Center invoice.</p>
+            <div class="amount-display">${{ number_format((float) $invoice->amount, 2) }}</div>
+
+            @php $txnId = $transactionId ?? $invoice->transaction_id ?? null; @endphp
+            @if ($txnId)
+                <hr class="divider">
+                <dl class="result-fields" style="grid-template-columns: auto 1fr; justify-content: center; display: inline-grid; text-align: left;">
+                    <dt>Transaction ID</dt>
+                    <dd>{{ $txnId }} <button type="button" class="copy-btn" data-copy="{{ $txnId }}">Copy</button></dd>
+                </dl>
+            @endif
+        @else
+            <div class="status-icon bad">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--danger-text)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </div>
+            <h1 class="result-headline">Payment couldn't be processed</h1>
+            <p class="result-subcopy">{{ $error ?? 'Something went wrong.' }}</p>
         @endif
-    @else
-        <div class="icon bad">✕</div>
-        <h1 class="bad">Payment not completed</h1>
-        <p style="color:#555; font-size: 13px;">{{ $error ?? 'Something went wrong.' }}</p>
-    @endif
+    </div>
 @endsection

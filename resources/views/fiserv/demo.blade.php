@@ -235,7 +235,7 @@
                     @endif
                     @if (!empty($result['failure_reason']))
                         <dt>Reason</dt>
-                        <dd style="color: var(--red-text);">{{ $result['failure_reason'] }}</dd>
+                        <dd style="color: var(--danger-text);">{{ $result['failure_reason'] }}</dd>
                     @endif
                 </dl>
 

@@ -20,7 +20,7 @@
     @if (session('created_link'))
         <div class="card">
             <h2 style="margin-top:0;">Invoice created</h2>
-            <p style="font-size: 13px; color: #555;">Share this link with the customer — it stays valid until the invoice is paid:</p>
+            <p style="font-size: 13px; color: var(--text-muted);">Share this link with the customer — it stays valid until the invoice is paid:</p>
             <code id="new-link">{{ session('created_link') }}</code>
             <button type="button" class="copy-btn" data-copy="{{ session('created_link') }}">Copy</button>
             <p style="margin-top: 10px;"><a href="{{ session('created_link') }}" target="_blank">Open it now →</a></p>

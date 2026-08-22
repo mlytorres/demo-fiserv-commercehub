@@ -2,7 +2,7 @@
 
 @section('title', 'Sign in')
 @section('body_class', 'narrow')
-@section('nav')<!-- login page: no staff nav until authenticated -->@endsection
+@section('nav')<!-- login page: no staff nav until authenticated --> @endsection
 
 @push('styles')
     body.narrow { margin-top: 80px; }
@@ -12,7 +12,7 @@
 @endpush
 
 @section('content')
-    <img class="login-logo" src="{{ asset('images/miami-life-logo.png') }}" alt="Miami Life Cosmetic Center">
+    <img class="login-logo invert-on-dark" src="{{ asset('images/miami-life-logo.png') }}" alt="Miami Life Cosmetic Center">
     <div class="login-heading">
         <p class="subtitle">Fiserv Commerce Hub sandbox · Bank of America Merchant Services — sign in with your team credentials to continue.</p>
     </div>
