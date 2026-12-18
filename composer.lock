@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bfeb3b72e9c82ec34bd23ad5cf8c8098",
+    "content-hash": "8484028dfc849e97b1f1f199433a5916",
     "packages": [
         {
             "name": "brick/math",
@@ -2064,16 +2064,16 @@
         },
         {
             "name": "mlytorres/laravel-fiserv-commercehub",
-            "version": "dev-main",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:mlytorres/laravel-fiserv-commercehub.git",
-                "reference": "c76d85241e90e5972462293d2f4c3c3133711637"
+                "reference": "2a484dc430653c5143821d1543d890a7ed73e07c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mlytorres/laravel-fiserv-commercehub/zipball/c76d85241e90e5972462293d2f4c3c3133711637",
-                "reference": "c76d85241e90e5972462293d2f4c3c3133711637",
+                "url": "https://api.github.com/repos/mlytorres/laravel-fiserv-commercehub/zipball/2a484dc430653c5143821d1543d890a7ed73e07c",
+                "reference": "2a484dc430653c5143821d1543d890a7ed73e07c",
                 "shasum": ""
             },
             "require": {
@@ -2088,7 +2088,6 @@
                 "pestphp/pest": "^3.0",
                 "pestphp/pest-plugin-laravel": "^3.0"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
@@ -2142,10 +2141,10 @@
                 "payment-gateway"
             ],
             "support": {
-                "source": "https://github.com/mlytorres/laravel-fiserv-commercehub/tree/main",
+                "source": "https://github.com/mlytorres/laravel-fiserv-commercehub/tree/v1.0.0",
                 "issues": "https://github.com/mlytorres/laravel-fiserv-commercehub/issues"
             },
-            "time": "2026-12-17T15:00:37+00:00"
+            "time": "2026-12-18T04:41:02+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -8652,9 +8651,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "mlytorres/laravel-fiserv-commercehub": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

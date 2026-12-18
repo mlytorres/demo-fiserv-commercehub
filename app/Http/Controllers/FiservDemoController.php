@@ -9,13 +9,12 @@ use App\Models\DemoTransaction;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Throwable;
 use Mlytorres\FiservCommerceHub\DTOs\ChargeRequest;
 use Mlytorres\FiservCommerceHub\DTOs\WalletChargeRequest;
 use Mlytorres\FiservCommerceHub\Enums\ReversalReasonCode;
 use Mlytorres\FiservCommerceHub\Facades\FiservCommerceHub;
 use Mlytorres\FiservCommerceHub\Models\WebhookLog;
-
+use Throwable;
 
 /**
  * Minimal hand-testing harness for the laravel-fiserv-commercehub package.
@@ -263,8 +262,8 @@ class FiservDemoController extends Controller
                 'approved' => $result->isApproved(),
                 'status_label' => $result->status->label(),
                 'transaction_id' => $result->transactionId,
-                'order_id' => data_get($result->rawResponse, 'gatewayResponse.transactionProcessingDetails.orderId'),
-                'amount' => data_get($result->rawResponse, 'paymentReceipt.approvedAmount.total'),
+                'order_id' => $result->orderId,
+                'amount' => $result->amount,
                 'failure_reason' => $result->failureReason,
                 'raw' => $result->rawResponse,
             ]);

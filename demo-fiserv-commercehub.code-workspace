@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../miamilife-crm/packages/laravel-fiserv-commercehub"
+		}
+	],
+	"settings": {}
+}

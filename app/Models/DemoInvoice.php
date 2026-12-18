@@ -17,6 +17,8 @@ class DemoInvoice extends Model
 {
     protected $fillable = [
         'public_token',
+        'checkout_session_id',
+        'checkout_session_created_at',
         'description',
         'amount',
         'status',
@@ -26,6 +28,7 @@ class DemoInvoice extends Model
 
     protected $casts = [
         'amount' => 'decimal:2',
+        'checkout_session_created_at' => 'datetime',
         'paid_at' => 'datetime',
     ];
 
@@ -44,5 +47,26 @@ class DemoInvoice extends Model
     public function isPaid(): bool
     {
         return $this->status === 'paid';
+    }
+
+    /**
+     * Confirm that an incoming Hosted Checkout `sessionId` matches the most
+     * recently minted session for this invoice and has not expired.
+     */
+    public function hasValidCheckoutSession(string $sessionId, int $ttlMinutes = 30): bool
+    {
+        if (! is_string($this->checkout_session_id) || $this->checkout_session_id === '' || $sessionId === '') {
+            return false;
+        }
+
+        if (! hash_equals($this->checkout_session_id, $sessionId)) {
+            return false;
+        }
+
+        if ($this->checkout_session_created_at === null) {
+            return false;
+        }
+
+        return $this->checkout_session_created_at->greaterThanOrEqualTo(now()->subMinutes($ttlMinutes));
     }
 }

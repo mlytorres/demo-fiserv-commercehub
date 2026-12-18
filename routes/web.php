@@ -7,7 +7,9 @@ use Illuminate\Support\Facades\Route;
 
 // Demo access gate — one shared team login, see config/demo_auth.php.
 Route::get('/login', [DemoAuthController::class, 'showLogin'])->name('fiserv.demo.login');
-Route::post('/login', [DemoAuthController::class, 'login'])->name('fiserv.demo.login.submit');
+Route::post('/login', [DemoAuthController::class, 'login'])
+    ->middleware('throttle:10,1')
+    ->name('fiserv.demo.login.submit');
 Route::post('/logout', [DemoAuthController::class, 'logout'])->name('fiserv.demo.logout');
 
 Route::middleware('demo.auth')->group(function (): void {
